@@ -1,39 +1,35 @@
-# Commandes exactes (MacBook Air M1)
+# Exécuter Credit Risk Desk sur macOS
 
-## 1. Prérequis
-```bash
-git --version || xcode-select --install
-brew install python@3.12                     # Python 3.12 recommandé (3.14 : compatibilité xgboost non vérifiée)
-brew install --cask docker                   # optionnel
-```
+## Démarrage
 
-## 2. Lancer le projet
+Installer Python 3.12, puis exécuter ces commandes dans le Terminal.
+
 ```bash
-unzip credit-risk-desk.zip && cd credit-risk-desk
+git clone https://github.com/mdjaroun/credit-risk-desk.git
+cd credit-risk-desk
 python3.12 -m venv .venv
 source .venv/bin/activate
-pip install --upgrade pip
-pip install -r requirements.txt
-
-python -m pytest -q                          # 51 tests
-PYTHONPATH=src python -m credit.train        # réentraîne (ajoute XGBoost s'il est installé), quelques minutes
-streamlit run app/streamlit_app.py           # http://localhost:8501
+python -m pip install -r requirements.txt
+python -m streamlit run app/streamlit_app.py
 ```
-Si le modèle fourni refuse de se charger (autre version de scikit-learn), `python -m credit.train` le recrée.
-Après un réentraînement, relisez les chiffres du README avec `reports/metrics.json` et `reports/model_comparison.csv`.
-Pour retélécharger les données depuis UCI : `python scripts/download_data.py` (non testé dans mon environnement).
-Ajoutez vos propres captures de l'app Streamlit dans `docs/screenshots/` (celles fournies viennent d'une réplique HTML).
 
-## 3. Publier sur GitHub
-Créez d'abord un dépôt vide sur github.com (sans README ni licence), puis :
+Le serveur affiche une adresse locale à ouvrir dans le navigateur. Le modèle entraîné et le jeu de données sont inclus dans le dépôt.
+
+## Tests et réentraînement
+
+Depuis la racine du projet, activer l’environnement puis lancer les tests. Le réentraînement réécrit les artefacts du modèle et les résultats dans `models/` et `reports/`.
+
 ```bash
-cd credit-risk-desk
-git init -b main
-git config user.name "Votre Nom"
-git config user.email "vous@exemple.com"
-git add .
-git commit -m "Add credit risk scoring project"
-git remote add origin https://github.com/VOTRE_PSEUDO/credit-risk-desk.git
-git push -u origin main
+source .venv/bin/activate
+python -m pytest -q
+PYTHONPATH=src python -m credit.train
 ```
-Remplacez le nom dans `LICENSE` par le vôtre.
+
+## Exécution avec Docker
+
+```bash
+docker build -t credit-risk-desk .
+docker run --rm -p 8501:8501 credit-risk-desk
+```
+
+L’application est alors disponible sur le port 8501. Les visuels du dossier [screenshots](screenshots/) sont des maquettes d’interface réalisées avec les sorties du modèle. Les graphiques de l’évaluation sont disponibles dans [reports/figures](../reports/figures/).
