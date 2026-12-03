@@ -1,0 +1,8 @@
+variable,psi,status
+limit_log,0.0015758514555470637,stable
+repay_ratio,0.00135452178945891,stable
+util_latest,0.001283382156881274,stable
+max_delay,0.0012230504246998112,stable
+PAY_1,0.001087242128890717,stable
+n_months_late,0.0005667858469974627,stable
+PAY_2,1.8188505032602827e-05,stable

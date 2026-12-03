@@ -1,0 +1,237 @@
+{
+ "rows": 30000,
+ "columns": 25,
+ "defaults": 6636,
+ "default_rate": 0.2212,
+ "missing_values": 0,
+ "duplicate_ids": 0,
+ "rows_identical_except_id": 35,
+ "recoded_education": 468,
+ "recoded_marriage": 377,
+ "rows_with_negative_statement": 1930,
+ "numeric_tests": {
+  "LIMIT_BAL": {
+   "median_default": 90000.0,
+   "median_paid": 150000.0,
+   "mannwhitney_p": 1.2255485818223303e-189
+  },
+  "AGE": {
+   "median_default": 34.0,
+   "median_paid": 34.0,
+   "mannwhitney_p": 0.3725035434898616
+  }
+ },
+ "chi_square": {
+  "Delay": {
+   "chi2": 5337.538022430224,
+   "p": 0.0
+  },
+  "Education": {
+   "chi2": 160.40995107224546,
+   "p": 1.4950645648106153e-34
+  },
+  "Sex": {
+   "chi2": 47.708796890621116,
+   "p": 4.944678999412026e-12
+  },
+  "Marriage": {
+   "chi2": 28.13032464482199,
+   "p": 7.790720364202813e-07
+  }
+ },
+ "correlation_with_default": {
+  "PAY_1": 0.3247937284786218,
+  "PAY_2": 0.26355120167216367,
+  "PAY_3": 0.23525251372491524,
+  "PAY_4": 0.21661363684242427,
+  "PAY_5": 0.20414891387616618,
+  "PAY_6": 0.18686636165354503,
+  "LIMIT_BAL": -0.15351987639350695,
+  "AGE": 0.013889834301963193,
+  "BILL_AMT1": -0.01964419714322149,
+  "PAY_AMT1": -0.07292948777785116
+ },
+ "default_rate_by": {
+  "Delay": [
+   {
+    "value": "Paid duly or unused",
+    "customers": 8445,
+    "defaults": 1319,
+    "default_rate": 0.1562
+   },
+   {
+    "value": "Revolving",
+    "customers": 14737,
+    "defaults": 1888,
+    "default_rate": 0.1281
+   },
+   {
+    "value": "1 month late",
+    "customers": 3688,
+    "defaults": 1252,
+    "default_rate": 0.3395
+   },
+   {
+    "value": "2 months late",
+    "customers": 2667,
+    "defaults": 1844,
+    "default_rate": 0.6914
+   },
+   {
+    "value": "3+ months late",
+    "customers": 463,
+    "defaults": 333,
+    "default_rate": 0.7192
+   }
+  ],
+  "UtilBand": [
+   {
+    "value": "<= 0 %",
+    "customers": 2598,
+    "defaults": 643,
+    "default_rate": 0.2475
+   },
+   {
+    "value": "0-30 %",
+    "customers": 12195,
+    "defaults": 2065,
+    "default_rate": 0.1693
+   },
+   {
+    "value": "30-60 %",
+    "customers": 4306,
+    "defaults": 999,
+    "default_rate": 0.232
+   },
+   {
+    "value": "60-90 %",
+    "customers": 4853,
+    "defaults": 1339,
+    "default_rate": 0.2759
+   },
+   {
+    "value": "> 90 %",
+    "customers": 6048,
+    "defaults": 1590,
+    "default_rate": 0.2629
+   }
+  ],
+  "LimitBand": [
+   {
+    "value": "<= 50k",
+    "customers": 7676,
+    "defaults": 2440,
+    "default_rate": 0.3179
+   },
+   {
+    "value": "50-100k",
+    "customers": 4822,
+    "defaults": 1244,
+    "default_rate": 0.258
+   },
+   {
+    "value": "100-200k",
+    "customers": 7880,
+    "defaults": 1535,
+    "default_rate": 0.1948
+   },
+   {
+    "value": "> 200k",
+    "customers": 9622,
+    "defaults": 1417,
+    "default_rate": 0.1473
+   }
+  ],
+  "Education": [
+   {
+    "value": "Graduate school",
+    "customers": 10585,
+    "defaults": 2036,
+    "default_rate": 0.1923
+   },
+   {
+    "value": "High school",
+    "customers": 4917,
+    "defaults": 1237,
+    "default_rate": 0.2516
+   },
+   {
+    "value": "Other",
+    "customers": 468,
+    "defaults": 33,
+    "default_rate": 0.0705
+   },
+   {
+    "value": "University",
+    "customers": 14030,
+    "defaults": 3330,
+    "default_rate": 0.2373
+   }
+  ],
+  "AgeBand": [
+   {
+    "value": "21-30",
+    "customers": 11013,
+    "defaults": 2471,
+    "default_rate": 0.2244
+   },
+   {
+    "value": "31-40",
+    "customers": 10713,
+    "defaults": 2189,
+    "default_rate": 0.2043
+   },
+   {
+    "value": "41-50",
+    "customers": 6005,
+    "defaults": 1399,
+    "default_rate": 0.233
+   },
+   {
+    "value": "51+",
+    "customers": 2269,
+    "defaults": 577,
+    "default_rate": 0.2543
+   }
+  ],
+  "Sex": [
+   {
+    "value": "Female",
+    "customers": 18112,
+    "defaults": 3763,
+    "default_rate": 0.2078
+   },
+   {
+    "value": "Male",
+    "customers": 11888,
+    "defaults": 2873,
+    "default_rate": 0.2417
+   }
+  ],
+  "Marriage": [
+   {
+    "value": "Married",
+    "customers": 13659,
+    "defaults": 3206,
+    "default_rate": 0.2347
+   },
+   {
+    "value": "Other",
+    "customers": 377,
+    "defaults": 89,
+    "default_rate": 0.2361
+   },
+   {
+    "value": "Single",
+    "customers": 15964,
+    "defaults": 3341,
+    "default_rate": 0.2093
+   }
+  ]
+ },
+ "exposure": {
+  "limit_total": 5024529680.0,
+  "limit_defaulted": 863407680.0,
+  "share_of_limit": 0.17183850728094416
+ }
+}

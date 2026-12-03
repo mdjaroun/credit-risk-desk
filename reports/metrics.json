@@ -1,0 +1,210 @@
+{
+ "dataset": {
+  "rows": 30000,
+  "train_rows": 24000,
+  "test_rows": 6000,
+  "default_rate": 0.2212,
+  "sha256": "4edce6da569b2c30788a85fd98a9bafb1a983e8ca1a7aac875dd7ff853cbd0bb"
+ },
+ "selected_model": "hist_gradient_boosting",
+ "cv": {
+  "logreg_unweighted": {
+   "cv_auc": 0.7632251505732176,
+   "cv_auc_std": 0.005908100759429926,
+   "best_params": {
+    "model__C": 0.01
+   },
+   "search_seconds": 3.4
+  },
+  "logreg_balanced": {
+   "cv_auc": 0.7670714419485518,
+   "cv_auc_std": 0.005531599471900334,
+   "best_params": {
+    "model__C": 10.0
+   },
+   "search_seconds": 3.2
+  },
+  "hist_gradient_boosting": {
+   "cv_auc": 0.7861298560646937,
+   "cv_auc_std": 0.004288499938378439,
+   "best_params": {
+    "model__l2_regularization": 2.9154431891537547,
+    "model__learning_rate": 0.0798261175712336,
+    "model__max_depth": 6,
+    "model__max_leaf_nodes": 10,
+    "model__min_samples_leaf": 41
+   },
+   "search_seconds": 115.2
+  },
+  "random_forest": {
+   "cv_auc": 0.7867651665545814,
+   "cv_auc_std": 0.004286520259864147,
+   "best_params": {
+    "model__max_depth": 10,
+    "model__max_features": "sqrt",
+    "model__min_samples_leaf": 30
+   },
+   "search_seconds": 198.2
+  }
+ },
+ "test_by_model": {
+  "logreg_unweighted": {
+   "roc_auc": 0.750624609845622,
+   "gini": 0.5012492196912439,
+   "ks": 0.39560714592688906,
+   "pr_auc": 0.5035656693708113,
+   "brier": 0.1422930128157388,
+   "log_loss": 0.4503175155024221,
+   "ece": 0.01826383607355325
+  },
+  "logreg_balanced": {
+   "roc_auc": 0.7570667228290081,
+   "gini": 0.5141334456580162,
+   "ks": 0.39395952731391076,
+   "pr_auc": 0.4990493295591001,
+   "brier": 0.19139447458503636,
+   "log_loss": 0.578584704694582,
+   "ece": 0.21636142407760273
+  },
+  "hist_gradient_boosting": {
+   "roc_auc": 0.7796602393360759,
+   "gini": 0.5593204786721517,
+   "ks": 0.4204765596136538,
+   "pr_auc": 0.5602364324164772,
+   "brier": 0.18122779658232313,
+   "log_loss": 0.5463428142048704,
+   "ece": 0.20334553947314787
+  },
+  "random_forest": {
+   "roc_auc": 0.7778611146364878,
+   "gini": 0.5557222292729755,
+   "ks": 0.4296390091324547,
+   "pr_auc": 0.556847005628678,
+   "brier": 0.1746337870783604,
+   "log_loss": 0.5315198793020866,
+   "ece": 0.1889243753897089
+  }
+ },
+ "test_selected_before_calibration": {
+  "roc_auc": 0.7796602393360759,
+  "gini": 0.5593204786721517,
+  "ks": 0.4204765596136538,
+  "pr_auc": 0.5602364324164772,
+  "brier": 0.18122779658232313,
+  "log_loss": 0.5463428142048704,
+  "ece": 0.20334553947314787
+ },
+ "test_selected_calibrated": {
+  "roc_auc": 0.7808854309199169,
+  "gini": 0.5617708618398338,
+  "ks": 0.4244124926161949,
+  "pr_auc": 0.5591235156376879,
+  "brier": 0.13432918525497808,
+  "log_loss": 0.42784914197800317,
+  "ece": 0.013148704413620264
+ },
+ "policy": [
+  {
+   "action": "approve",
+   "customers": 2237,
+   "share": 0.37283333333333335,
+   "defaults": 164,
+   "default_rate": 0.0733124720607957
+  },
+  {
+   "action": "review",
+   "customers": 3017,
+   "share": 0.5028333333333334,
+   "defaults": 666,
+   "default_rate": 0.22074908849850844
+  },
+  {
+   "action": "decline",
+   "customers": 746,
+   "share": 0.12433333333333334,
+   "defaults": 497,
+   "default_rate": 0.6662198391420912
+  }
+ ],
+ "cost_comparison_illustrative": {
+  "model_policy": 2413.5,
+  "approve_everyone": 5308.0,
+  "review_everyone": 3000.0,
+  "decline_everyone": 4673.0
+ },
+ "flag_decline_threshold": {
+  "threshold": 0.5,
+  "accuracy": 0.8201666666666667,
+  "precision": 0.6662198391420912,
+  "recall": 0.37452901281085155,
+  "f1": 0.4794983116256633,
+  "tn": 4424,
+  "fp": 249,
+  "fn": 830,
+  "tp": 497
+ },
+ "flag_not_approve_threshold": {
+  "threshold": 0.125,
+  "accuracy": 0.5393333333333333,
+  "precision": 0.30906191868190275,
+  "recall": 0.8764129615674454,
+  "f1": 0.4569744597249509,
+  "tn": 2073,
+  "fp": 2600,
+  "fn": 164,
+  "tp": 1163
+ },
+ "score_cutoffs": {
+  "approve_from_score": 579,
+  "decline_below_score": 467
+ },
+ "fairness_gaps": {
+  "Sex": {
+   "approve_rate": 0.011486860819615308,
+   "decline_rate": 0.00718643302158338,
+   "decline_of_defaulters": 0.025046192224813024,
+   "decline_of_good": 0.007979343699843794,
+   "auc": 0.015668969970765056
+  },
+  "Age": {
+   "approve_rate": 0.1137449506029018,
+   "decline_rate": 0.03151401490523316,
+   "decline_of_defaulters": 0.09255393180236604,
+   "decline_of_good": 0.01261088272472171,
+   "auc": 0.02126536422993286
+  },
+  "Marriage": {
+   "approve_rate": 0.017892386360281176,
+   "decline_rate": 0.00019317510522207093,
+   "decline_of_defaulters": 0.03175411156049568,
+   "decline_of_good": 0.0058090281750293946,
+   "auc": 0.012832678955523202
+  },
+  "Education": {
+   "approve_rate": 0.17076423035252936,
+   "decline_rate": 0.061591243714754024,
+   "decline_of_defaulters": 0.1016335441132189,
+   "decline_of_good": 0.042074022749581386,
+   "auc": 0.059746283171433934
+  }
+ },
+ "psi_score_train_vs_test": 0.0012570884174250777,
+ "psi_features_max": 0.0015758514555470637,
+ "permutation_importance_top": [
+  {
+   "feature": "Repayment status, last month (PAY_1)",
+   "auc_drop": 0.07727113590539444,
+   "std": 0.004554106155480944
+  },
+  {
+   "feature": "Payments made (6 months)",
+   "auc_drop": 0.03278388523530858,
+   "std": 0.003133655789446982
+  },
+  {
+   "feature": "Statement amounts (6 months)",
+   "auc_drop": 0.027384543734461354,
+   "std": 0.0022133707964628957
+  }
+ ]
+}
