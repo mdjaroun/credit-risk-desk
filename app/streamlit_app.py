@@ -290,7 +290,7 @@ logistic regression, gradient boosting and random forest, isotonic calibration o
 **Decision policy.** Approve, manual review or decline, from an expected-cost rule. The cost values are assumptions fixed before looking at results.
 
 **Limits.** One country, one year, no application data such as income, no time dimension (random split), and only accepted customers are observed.
-The model is a portfolio demonstration, not a lending tool.
+The simulated policy is evaluated on historical accounts. Its thresholds depend on the assumed costs.
 """
     )
 
